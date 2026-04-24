@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte General MDAA · San Juan de Limay</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --bg-section: #f7f8fc;
+            --bg-header: #0a1220;
+            --gold: #d4a517;
+            --gold-light: #f5d060;
+            --gold-bg: rgba(212,165,23,0.07);
+            --red: #d63031;
+            --red-light: #e74c3c;
+            --green: #00b894;
+            --green-bg: rgba(0,184,148,0.07);
+            --orange: #e17055;
+            --orange-bg: rgba(225,112,85,0.07);
+            --navy: #1a3058;
+            --navy-light: #2a4a7a;
+            --fg: #1a1a2e;
+            --fg-secondary: #4a4a6a;
+            --fg-muted: #7a7a9a;
+            --border: #e2e4ee;
+            --border-light: #eef0f6;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #eef0f5;
+            color: var(--fg);
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        /* ===== PORTADA ===== */
+        .cover-page {
+            min-height: 100vh;
+            background: var(--bg-header);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(212,165,23,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(26,48,88,0.15) 0%, transparent 50%);
+        }
+
+        .cover-flag {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-flag span {
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.15);
+        }
+
+        .cover-institution {
+            position: relative;
+            z-index: 1;
+            font-family: 'Sora', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--gold);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+        }
+
+        .cover-title {
+            position: relative;
+            z-index: 1;
+            font-family: 'Sora', sans-serif;
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            font-weight: 800;
+            color: white;
+            line-height: 1.15;
+            margin-bottom: 0.5rem;
+        }
+
+        .cover-subtitle {
+            position: relative;
+            z-index: 1;
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 2.5rem;
+        }
+
+        .cover-subtitle strong { color: var(--gold-light); font-weight: 600; }
+
+        .cover-divider {
+            width: 80px; height: 2px;
+            background: var(--gold);
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cover-meta {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .cover-meta-item {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .cover-meta-item strong { color: rgba(255,255,255,0.8); font-weight: 600; }
+
+        .cover-badge {
+            position: relative;
+            z-index: 1;
+            margin-top: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212,165,23,0.1);
+            border: 1px solid rgba(212,165,23,0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--gold-light);
+            letter-spacing: 0.05em;
+        }
+
+        .cover-stars {
+            position: absolute;
+            bottom: 2rem;
+            color: var(--gold);
+            font-size: 0.6rem;
+            letter-spacing: 0.5em;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* ===== PÁGINA DE CONTENIDO ===== */
+        .page {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--bg);
+            min-height: 100vh;
+        }
+
+        .page-header {
+            background: var(--bg-header);
+            color: white;
+            padding: 0.8rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .page-header-left {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+        }
+
+        .page-header-right {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .content { padding: 2rem; }
+
+        /* Secciones */
+        .section {
+            margin-bottom: 2rem;
+            page-break-inside: avoid;
+        }
+
+        .section-label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+        }
+
+        .section-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--fg);
+            margin-bottom: 0.3rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 2px solid var(--gold);
+            display: inline-block;
+        }
+
+        .section-desc {
+            font-size: 0.82rem;
+            color: var(--fg-muted);
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Resumen ejecutivo */
+        .exec-summary {
+            background: var(--bg-section);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exec-summary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--navy), var(--gold));
+        }
+
+        .exec-summary p {
+            font-size: 0.88rem;
+            color: var(--fg-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        .exec-summary p:last-child { margin-bottom: 0; }
+
+        .exec-summary strong { color: var(--fg); }
+
+        /* KPIs */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+
+        .kpi-card:hover { box-shadow: var(--shadow-md); }
+
+        .kpi-number {
+            font-family: 'Sora', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+
+        .kpi-number.gold { color: var(--gold); }
+        .kpi-number.green { color: var(--green); }
+        .kpi-number.orange { color: var(--orange); }
+        .kpi-number.navy { color: var(--navy); }
+
+        .kpi-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--fg-muted);
+        }
+
+        /* Tablas */
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        thead {
+            background: var(--bg-section);
+        }
+
+        th {
+            padding: 0.7rem 0.8rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--fg-secondary);
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 0.65rem 0.8rem;
+            border-bottom: 1px solid var(--border-light);
+            color: var(--fg-secondary);
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        tr:hover td { background: rgba(212,165,23,0.02); }
+
+        .td-date {
+            font-weight: 600;
+            white-space: nowrap;
+            color: var(--fg-secondary);
+            font-size: 0.72rem;
+        }
+
+        .td-title {
+            font-weight: 700;
+            color: var(--fg);
+            font-size: 0.8rem;
+        }
+
+        .td-place {
+            font-size: 0.72rem;
+        }
+
+        .td-place i {
+            color: var(--gold);
+            font-size: 0.6rem;
+            margin-right: 0.2rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.18rem 0.55rem;
+            border-radius: 100px;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+
+        .badge-done {
+            background: var(--green-bg);
+            color: var(--green);
+            border: 1px solid rgba(0,184,148,0.15);
+        }
+
+        .badge-pending {
+            background: var(--orange-bg);
+            color: var(--orange);
+            border: 1px solid rgba(225,112,85,0.15);
+        }
+
+        .badge-commem {
+            background: rgba(214,48,49,0.06);
+            color: var(--red);
+            border: 1px solid rgba(214,48,49,0.12);
+        }
+
+        .badge-sport {
+            background: rgba(26,48,88,0.06);
+            color: var(--navy-light);
+            border: 1px solid rgba(26,48,88,0.1);
+            font-weight: 600;
+        }
+
+        /* Mes header en tabla */
+        .month-row td {
+            background: var(--navy) !important;
+            color: white !important;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 0.55rem 0.8rem;
+            letter-spacing: 0.03em;
+        }
+
+        .month-row td i {
+            margin-right: 0.4rem;
+            color: var(--gold-light);
+        }
+
+        /* Nota */
+        .note-box {
+            background: var(--gold-bg);
+            border: 1px solid rgba(212,165,23,0.15);
+            border-left: 3px solid var(--gold);
+            border-radius: 0 0.8rem 0.8rem 0;
+            padding: 0.8rem 1rem;
+            font-size: 0.78rem;
+            color: var(--fg-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .note-box i { color: var(--gold); margin-right: 0.3rem; }
+        .note-box strong { color: var(--fg); }
+
+        .note-box.red {
+            background: rgba(214,48,49,0.04);
+            border-left-color: var(--red);
+            border-color: rgba(214,48,49,0.1);
+        }
+
+        .note-box.red i { color: var(--red); }
+
+        /* Espacios deportivos */
+        .venue-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .venue-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            transition: box-shadow 0.3s;
+        }
+
+        .venue-card:hover { box-shadow: var(--shadow-md); }
+
+        .venue-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            background: var(--gold-bg);
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .venue-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--fg);
+            margin-bottom: 0.15rem;
+        }
+
+        .venue-activities {
+            font-size: 0.72rem;
+            color: var(--fg-muted);
+        }
+
+        .venue-activities strong {
+            color: var(--fg-secondary);
+            font-weight: 600;
+        }
+
+        /* Conmemoraciones */
+        .conmem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .conmem-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            background: rgba(214,48,49,0.03);
+            border: 1px solid rgba(214,48,49,0.08);
+            border-radius: 0.8rem;
+            padding: 0.7rem 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .conmem-item:hover {
+            background: rgba(214,48,49,0.06);
+            border-color: rgba(214,48,49,0.15);
+        }
+
+        .conmem-date-box {
+            background: var(--red);
+            color: white;
+            border-radius: 0.5rem;
+            padding: 0.3rem 0.5rem;
+            text-align: center;
+            flex-shrink: 0;
+            min-width: 42px;
+        }
+
+        .conmem-date-day {
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .conmem-date-month {
+            font-size: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.8;
+        }
+
+        .conmem-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .conmem-event {
+            font-weight: 700;
+            font-size: 0.78rem;
+            color: var(--fg);
+            margin-bottom: 0.1rem;
+            overflow-wrap: break-word;
+        }
+
+        .conmem-honors {
+            font-size: 0.68rem;
+            color: var(--fg-muted);
+            overflow-wrap: break-word;
+        }
+
+        .conmem-honors i { color: var(--red); font-size: 0.55rem; margin-right: 0.2rem; }
+
+        /* Proyecciones */
+        .projection-list {
+            list-style: none;
+        }
+
+        .projection-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.82rem;
+            color: var(--fg-secondary);
+        }
+
+        .projection-list li:last-child { border-bottom: none; }
+
+        .projection-list li i {
+            color: var(--gold);
+            font-size: 0.7rem;
+            margin-top: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .projection-list li strong { color: var(--fg); }
+
+        /* Firma */
+        .signature-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .signature-block {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .signature-line {
+            width: 200px;
+            height: 1px;
+            background: var(--fg);
+            margin: 0 auto 0.5rem;
+        }
+
+        .signature-name {
+            font-family: 'Sora', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--fg);
+        }
+
+        .signature-role {
+            font-size: 0.68rem;
+            color: var(--fg-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Footer del reporte */
+        .report-footer {
+            background: var(--bg-header);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 1rem 2rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+        }
+
+        .report-footer strong {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* Print */
+        @media print {
+            body { background: white; font-size: 11px; }
+            .cover-page { min-height: 100vh; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .page-header { display: none; }
+            .page { box-shadow: none; }
+            .content { padding: 1.5rem; }
+            .section { page-break-inside: avoid; }
+            .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+            .venue-grid { grid-template-columns: repeat(2, 1fr); }
+            .kpi-card:hover, .venue-card:hover, tr:hover td, .conmem-item:hover { box-shadow: none; background: inherit; }
+            .report-footer { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            table thead { display: table-header-group; }
+            table tbody tr { display: table-row; border: none; padding: 0; margin: 0; border-radius: 0; background: transparent; }
+            table tbody tr td { display: table-cell; border-bottom: 1px solid #ddd; padding: 0.4rem 0.5rem; }
+            .month-row td { display: table-cell; background: #1a3058 !important; color: white !important; padding: 0.4rem 0.5rem; }
+        }
+
+        @media (max-width: 640px) {
+            body { overflow-x: hidden; }
+
+            .cover-page { padding: 1.5rem 1.2rem; }
+            .cover-flag { margin-bottom: 1.5rem; }
+            .cover-flag span { width: 28px; height: 28px; }
+            .cover-institution { font-size: 0.65rem; letter-spacing: 0.15em; }
+            .cover-title { font-size: 1.7rem; }
+            .cover-subtitle { font-size: 0.88rem; margin-bottom: 2rem; }
+            .cover-divider { margin-bottom: 1.5rem; }
+            .cover-meta { gap: 0.3rem; }
+            .cover-meta-item { font-size: 0.72rem; }
+            .cover-badge { margin-top: 1.8rem; font-size: 0.62rem; padding: 0.4rem 0.85rem; }
+            .cover-stars { bottom: 1.2rem; }
+
+            .page-header { padding: 0.6rem 1rem; font-size: 0.6rem; }
+
+            .content { padding: 1.2rem 1rem; }
+
+            .exec-summary { padding: 1rem; border-radius: 0.8rem; }
+            .exec-summary p { font-size: 0.82rem; line-height: 1.7; }
+
+            .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+            .kpi-card { padding: 0.75rem 0.5rem; border-radius: 0.8rem; }
+            .kpi-number { font-size: 1.6rem; }
+            .kpi-label { font-size: 0.58rem; letter-spacing: 0.05em; }
+
+            .section { margin-bottom: 1.5rem; }
+            .section-title { font-size: 1.05rem; }
+            .section-desc { font-size: 0.78rem; margin-bottom: 1rem; }
+
+            /* ===== TABLAS COMO CARDS EN MÓVIL ===== */
+            .table-wrapper {
+                border: none;
+                border-radius: 0;
+                overflow: visible;
+                margin-bottom: 1.2rem;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            table { font-size: 0.76rem; }
+
+            table thead { display: none; }
+
+            table tbody tr {
+                display: flex;
+                flex-direction: column;
+                border: 1px solid var(--border);
+                border-radius: 0.8rem;
+                padding: 0.75rem;
+                margin-bottom: 0.5rem;
+                background: var(--bg);
+            }
+
+            table tbody tr:hover td { background: transparent; }
+
+            table tbody tr td {
+                display: flex;
+                align-items: flex-start;
+                gap: 0.35rem;
+                padding: 0.28rem 0;
+                border-bottom: 1px solid var(--border-light);
+                font-size: 0.76rem;
+                overflow-wrap: break-word;
+                word-break: break-word;
+            }
+
+            table tbody tr td:last-child { border-bottom: none; }
+
+            .td-date {
+                font-size: 0.7rem;
+                white-space: normal;
+                color: var(--fg-muted);
+            }
+
+            .td-title {
+                font-size: 0.82rem;
+                color: var(--fg);
+                overflow-wrap: break-word;
+                word-break: break-word;
+            }
+
+            .td-place {
+                font-size: 0.72rem;
+                overflow-wrap: break-word;
+                word-break: break-word;
+            }
+
+            .badge {
+                font-size: 0.58rem;
+                padding: 0.15rem 0.45rem;
+                white-space: normal;
+                flex-shrink: 0;
+            }
+
+            .badge-sport { flex-shrink: 0; }
+
+            /* Month rows como headers */
+            table tbody tr.month-row {
+                display: flex;
+                background: var(--navy);
+                border-radius: 0.6rem;
+                padding: 0.5rem 0.75rem;
+                margin-bottom: 0.3rem;
+                margin-top: 0.8rem;
+                border-color: var(--navy);
+            }
+
+            table tbody tr.month-row:first-child { margin-top: 0; }
+
+            table tbody tr.month-row td {
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+                border: none;
+                padding: 0;
+                color: white;
+                font-size: 0.74rem;
+                overflow-wrap: break-word;
+                word-break: break-word;
+            }
+
+            .note-box { font-size: 0.74rem; padding: 0.7rem 0.8rem; border-radius: 0 0.6rem 0.6rem 0; }
+
+            .venue-grid { grid-template-columns: 1fr; gap: 0.5rem; }
+            .venue-card { padding: 0.85rem 1rem; border-radius: 0.8rem; }
+            .venue-name { font-size: 0.78rem; }
+            .venue-activities { font-size: 0.7rem; }
+
+            .conmem-grid { grid-template-columns: 1fr; gap: 0.4rem; }
+            .conmem-item { padding: 0.6rem 0.75rem; border-radius: 0.6rem; }
+            .conmem-event { font-size: 0.74rem; }
+            .conmem-honors { font-size: 0.65rem; }
+            .conmem-date-box { min-width: 38px; padding: 0.25rem 0.4rem; border-radius: 0.4rem; }
+            .conmem-date-day { font-size: 0.9rem; }
+
+            .projection-list li { font-size: 0.78rem; padding: 0.6rem 0; gap: 0.5rem; }
+
+            .signature-section { margin-top: 2rem; padding-top: 1.5rem; flex-direction: column; align-items: center; gap: 2rem; }
+            .signature-block { min-width: unset; width: 100%; }
+            .signature-line { width: 160px; }
+            .signature-name { font-size: 0.78rem; }
+            .signature-role { font-size: 0.62rem; }
+
+            .report-footer { padding: 0.8rem 1rem; font-size: 0.58rem; }
+        }
+
+        @media (max-width: 380px) {
+            .cover-title { font-size: 1.45rem; }
+            .cover-institution { font-size: 0.58rem; }
+            .cover-subtitle { font-size: 0.8rem; }
+            .cover-meta-item { font-size: 0.68rem; }
+            .cover-badge { font-size: 0.58rem; padding: 0.35rem 0.7rem; }
+
+            .kpi-number { font-size: 1.4rem; }
+            .kpi-label { font-size: 0.55rem; }
+            .kpi-card { padding: 0.6rem 0.4rem; }
+
+            .section-title { font-size: 0.95rem; }
+
+            table tbody tr { padding: 0.6rem; }
+            .td-title { font-size: 0.78rem; }
+
+            .badge { font-size: 0.55rem; padding: 0.12rem 0.4rem; }
+
+            .conmem-date-day { font-size: 0.8rem; }
+            .conmem-event { font-size: 0.7rem; }
+            .conmem-honors { font-size: 0.62rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================== PORTADA ===================== -->
+    <div class="cover-page">
+        <div class="cover-flag">
+            <span style="background:#3a7bd5;"></span>
+            <span style="background:#fff;"></span>
+            <span style="background:#3a7bd5;"></span>
+        </div>
+        <div class="cover-institution">Movimiento Deportivo Alexis Arg&uuml;ello</div>
+        <h1 class="cover-title">Reporte General<br>de Actividades</h1>
+        <p class="cover-subtitle">Per&iacute;odo <strong>Marzo - Mayo 2026</strong><br>San Juan de Limay, Estel&iacute;</p>
+        <div class="cover-divider"></div>
+        <div class="cover-meta">
+            <div class="cover-meta-item"><strong>Responsable:</strong> Greeg Santos Vanegas T.</div>
+            <div class="cover-meta-item"><strong>Articulaci&oacute;n:</strong> Juventud Sandinista</div>
+            <div class="cover-meta-item"><strong>Municipio:</strong> San Juan de Limay</div>
+            <div class="cover-meta-item"><strong>Departamento:</strong> Estel&iacute;</div>
+            <div class="cover-meta-item"><strong>Fecha de elaboraci&oacute;n:</strong> 23 de abril de 2026</div>
+        </div>
+        <div class="cover-badge"><i class="fa-solid fa-flag"></i> DEPORTE, MEMORIA Y VICTORIA</div>
+        <div class="cover-stars" aria-hidden="true">&starf; &starf; &starf;</div>
+    </div>
+
+    <!-- ===================== CONTENIDO ===================== -->
+    <div class="page">
+        <div class="page-header">
+            <span class="page-header-left">MDAA &middot; REPORTE GENERAL</span>
+            <span class="page-header-right">Marzo - Mayo 2026 &middot; San Juan de Limay</span>
+        </div>
+
+        <div class="content">
+
+            <!-- RESUMEN EJECUTIVO -->
+            <div class="exec-summary">
+                <p>El <strong>Movimiento Deportivo Alexis Arg&uuml;ello (MDAA)</strong> del municipio de San Juan de Limay, departamento de Estel&iacute;, presenta el reporte integral de actividades deportivas correspondiente al per&iacute;odo <strong>marzo a mayo de 2026</strong>. Durante estos meses se han planificado y ejecutado un total de <strong>17 actividades deportivas</strong> que abarcan 8 disciplinas distintas, con un enfoque que combina el desarrollo deportivo, la formaci&oacute;n integral de la juventud y la conmemoraci&oacute;n de fechas hist&oacute;ricas de la Revoluci&oacute;n Popular Sandinista.</p>
+                <p>Al momento de elaborar este reporte (23 de abril de 2026), se han realizado exitosamente <strong>11 actividades</strong>, beneficiando a cientos de personas de las comunidades urbanas y rurales del municipio. Se mantienen <strong>6 actividades programadas</strong> para las pr&oacute;ximas semanas, incluyendo la Gran Final de la Liga Mayor A de B&eacute;isbol, dos actividades en conmemoraci&oacute;n del Comandante Tom&aacute;s Borge, y la reprogramada 6ta Edici&oacute;n de la Liga F&uacute;tbol Sala "Copa Sandino".</p>
+            </div>
+
+            <!-- KPIs -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-number gold">17</div>
+                    <div class="kpi-label">Actividades Planificadas</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number green">11</div>
+                    <div class="kpi-label">Actividades Realizadas</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number orange">6</div>
+                    <div class="kpi-label">Actividades Pendientes</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-number navy">8</div>
+                    <div class="kpi-label">Disciplinas Deportivas</div>
+                </div>
+            </div>
+
+            <!-- ===== 1. ACTIVIDADES REALIZADAS ===== -->
+            <div class="section">
+                <div class="section-label">Secci&oacute;n 1</div>
+                <h2 class="section-title">Actividades Realizadas</h2>
+                <p class="section-desc">Detalle completo de las 11 actividades ejecutadas exitosamente durante los meses de marzo y abril de 2026.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Fecha</th>
+                                <th>Actividad</th>
+                                <th>Disciplina</th>
+                                <th>Lugar</th>
+                                <th>Conmemoraci&oacute;n</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="month-row"><td colspan="6"><i class="fa-solid fa-calendar-check"></i> MARZO 2026 &mdash; 7 actividades realizadas</td></tr>
+
+                            <tr>
+                                <td>1</td>
+                                <td class="td-date">Dom 15 Mar<br>10:10 AM</td>
+                                <td class="td-title">Liga Mayor A: Condega vs San Juan de Limay</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-baseball"></i> B&eacute;isbol</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Estadio Municipal Carlos Rodr&iacute;guez</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="td-date">Dom 22 Mar<br>10:00 AM</td>
+                                <td class="td-title">Inauguraci&oacute;n II Edici&oacute;n Liga Rural "Leonel Rugama"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Campo</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Cancha Las Ca&ntilde;as</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> Leonel Rugama</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="td-date">Lun 23 Mar</td>
+                                <td class="td-title">1er Torneo de Ajedrez "Por la Alfabetizaci&oacute;n"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-chess"></i> Ajedrez</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> INRD</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> Alfabetizaci&oacute;n</span></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td class="td-date">Vie 27 Mar<br>4:00 PM</td>
+                                <td class="td-title">Torneo Rel&aacute;mpago "Poeta y Guerrillero"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol 5v5</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Parque Municipal</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> Nac. Rugama</span></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td class="td-date">Dom 29 Mar</td>
+                                <td class="td-title">II Encuentro Liga Rural "Leonel Rugama"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Campo</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Cancha Las Ca&ntilde;as</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td class="td-date">Dom 29 Mar</td>
+                                <td class="td-title">Liga Departamental 3ra Divisi&oacute;n</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Campo</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Campo Municipal</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td class="td-date">Dom 29 Mar<br>10:10 AM</td>
+                                <td class="td-title">Liga Mayor A: Pueblo Nuevo vs San Juan de Limay</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-baseball"></i> B&eacute;isbol</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Estadio Carlos Rodr&iacute;guez</td>
+                                <td>—</td>
+                            </tr>
+
+                            <tr class="month-row"><td colspan="6"><i class="fa-solid fa-calendar-days"></i> ABRIL 2026 &mdash; 4 actividades realizadas</td></tr>
+
+                            <tr>
+                                <td>8</td>
+                                <td class="td-date">Vie 3 Abr<br>10:00 AM</td>
+                                <td class="td-title">Festival Acu&aacute;tico y de Playa</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-umbrella-beach"></i> Multideporte</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Parque Acu&aacute;tico Vista al Tipiscayan</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td class="td-date">Mi&eacute; 9 Abr<br>3:00 PM</td>
+                                <td class="td-title">Torneo Rel&aacute;mpago F&uacute;tbol Juvenil (5 vs 5)</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Sala</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Campo Municipal</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td class="td-date">Jue 16 Abr<br>2:00 PM</td>
+                                <td class="td-title">Torneo Rel&aacute;mpago Ping Pong "Insurrecci&oacute;n de Abril"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Ping Pong</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Parque Municipal</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> Insurrecci&oacute;n</span></td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td class="td-date">Dom 20 Abr<br>7:00 PM</td>
+                                <td class="td-title">Torneo Boxeo Amateur "El Flaco Explosivo"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-hand-fist"></i> Boxeo</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Parque Municipal</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> Nac. Arg&uuml;ello</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <strong>Nota:</strong> El 29 de marzo se realiz&oacute; una triple cartelera deportiva (2 encuentros de Liga Rural, 1 de Liga Departamental y 1 de Liga Mayor A de B&eacute;isbol), demostrando la capacidad de gesti&oacute;n y organizaci&oacute;n del MDAA para ejecutar m&uacute;ltiples eventos en un mismo d&iacute;a.
+                </div>
+            </div>
+
+            <!-- ===== 2. ACTIVIDADES PENDIENTES ===== -->
+            <div class="section">
+                <div class="section-label">Secci&oacute;n 2</div>
+                <h2 class="section-title">Actividades Programadas</h2>
+                <p class="section-desc">Las 6 actividades restantes programadas para las pr&oacute;ximas semanas de abril y mayo de 2026.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Fecha</th>
+                                <th>Actividad</th>
+                                <th>Disciplina</th>
+                                <th>Lugar</th>
+                                <th>Conmemoraci&oacute;n</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="month-row"><td colspan="6"><i class="fa-solid fa-calendar-days"></i> ABRIL 2026 &mdash; 5 actividades pendientes</td></tr>
+
+                            <tr>
+                                <td>12</td>
+                                <td class="td-date">S&aacute;b 26 Abr<br>8:30 AM</td>
+                                <td class="td-title">Torneo de F&uacute;tbol Infantil</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Parque Municipal</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> J.A. Bland&oacute;n</span></td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td class="td-date">Dom 26 Abr<br>9:00 AM</td>
+                                <td class="td-title">Continuidad Liga Rural "Leonel Rugama"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Campo</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Cancha Las Ca&ntilde;as</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td class="td-date">Dom 26 Abr<br>9:00 AM</td>
+                                <td class="td-title">Final de B&eacute;isbol (Liga Mayor A)</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-baseball"></i> B&eacute;isbol</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Estadio Carlos Rodr&iacute;guez</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td class="td-date">Jue 30 Abr<br>2:00 PM</td>
+                                <td class="td-title">Voleibol Mixto "Legado del Comandante"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-volleyball"></i> Voleibol</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> INRD</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> T. Borge</span></td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td class="td-date">Jue 30 Abr<br>4:00 PM</td>
+                                <td class="td-title">Exhibici&oacute;n Box&iacute;stica con J&oacute;venes</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-hand-fist"></i> Boxeo</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Cancha Los Laureles</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> T. Borge</span></td>
+                            </tr>
+
+                            <tr class="month-row"><td colspan="6"><i class="fa-solid fa-calendar-plus"></i> MAYO 2026 &mdash; 1 actividad pendiente</td></tr>
+
+                            <tr>
+                                <td>17</td>
+                                <td class="td-date">Vie 15 May<br>6:00 PM</td>
+                                <td class="td-title">Inauguraci&oacute;n Liga F&uacute;tbol Sala 6ta Ed. "Copa Sandino"</td>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Sala</span></td>
+                                <td class="td-place"><i class="fa-solid fa-location-dot"></i> Parque Municipal</td>
+                                <td><span class="badge badge-commem"><i class="fa-solid fa-ribbon"></i> D&iacute;a Nac. Deportista</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note-box red">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <strong>Importante:</strong> La Liga F&uacute;tbol Sala "Copa Sandino" fue originalmente programada para el 19 de abril (D&iacute;a Nacional del Deportista) y fue <strong>reprogramada al 15 de mayo</strong> por razones organizativas. A&uacute;n no se ha inaugurado.
+                </div>
+            </div>
+
+            <!-- ===== 3. ESPACIOS DEPORTIVOS UTILIZADOS ===== -->
+            <div class="section">
+                <div class="section-label">Secci&oacute;n 3</div>
+                <h2 class="section-title">Espacios Deportivos Utilizados</h2>
+                <p class="section-desc">Recintos deportivos del municipio activados durante el per&iacute;odo reportado.</p>
+
+                <div class="venue-grid">
+                    <div class="venue-card">
+                        <div class="venue-icon"><i class="fa-solid fa-baseball"></i></div>
+                        <div class="venue-name">Estadio Municipal Carlos Rodr&iacute;guez</div>
+                        <div class="venue-activities"><strong>3 actividades:</strong> Liga Mayor A de B&eacute;isbol (2 juegos) y Final Liga Mayor A (pendiente)</div>
+                    </div>
+                    <div class="venue-card">
+                        <div class="venue-icon"><i class="fa-solid fa-futbol"></i></div>
+                        <div class="venue-name">Cancha Las Ca&ntilde;as</div>
+                        <div class="venue-activities"><strong>3 actividades:</strong> Liga Rural "Leonel Rugama" (inauguraci&oacute;n + 2 jornadas)</div>
+                    </div>
+                    <div class="venue-card">
+                        <div class="venue-icon"><i class="fa-solid fa-tree-city"></i></div>
+                        <div class="venue-name">Cancha del Parque Municipal</div>
+                        <div class="venue-activities"><strong>6 actividades:</strong> F&uacute;tbol 5v5, Ping Pong, Boxeo, F&uacute;tbol Infantil, y Copa Sandino</div>
+                    </div>
+                    <div class="venue-card">
+                        <div class="venue-icon"><i class="fa-solid fa-school"></i></div>
+                        <div class="venue-name">Instituto Nacional Rub&eacute;n Dar&iacute;o</div>
+                        <div class="venue-activities"><strong>2 actividades:</strong> Ajedrez "Alfabetizaci&oacute;n" y Voleibol Mixto (pendiente)</div>
+                    </div>
+                    <div class="venue-card">
+                        <div class="venue-icon"><i class="fa-solid fa-water"></i></div>
+                        <div class="venue-name">Parque Acu&aacute;tico Vista al Tipiscayan</div>
+                        <div class="venue-activities"><strong>1 actividad:</strong> Festival Acu&aacute;tico y de Playa (multideporte)</div>
+                    </div>
+                    <div class="venue-card">
+                        <div class="venue-icon"><i class="fa-solid fa-futbol"></i></div>
+                        <div class="venue-name">Campo de F&uacute;tbol Municipal</div>
+                        <div class="venue-activities"><strong>2 actividades:</strong> Liga Departamental 3ra Div. y F&uacute;tbol Juvenil</div>
+                    </div>
+                    <div class="venue-card">
+                        <div class="venue-icon"><i class="fa-solid fa-hand-fist"></i></div>
+                        <div class="venue-name">Cancha Los Laureles</div>
+                        <div class="venue-activities"><strong>1 actividad:</strong> Exhibici&oacute;n Box&iacute;stica con J&oacute;venes (pendiente)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== 4. DISCIPLINAS ===== -->
+            <div class="section">
+                <div class="section-label">Secci&oacute;n 4</div>
+                <h2 class="section-title">Disciplinas Deportivas</h2>
+                <p class="section-desc">Las 8 disciplinas deportivas abordadas en el per&iacute;odo, demostrando diversidad y alcance.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Disciplina</th>
+                                <th>Actividades</th>
+                                <th>Realizadas</th>
+                                <th>Pendientes</th>
+                                <th>Modalidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Campo</span></td>
+                                <td style="text-align:center;font-weight:700;">5</td>
+                                <td style="text-align:center;"><span class="badge badge-done"><i class="fa-solid fa-check"></i> 4</span></td>
+                                <td style="text-align:center;"><span class="badge badge-pending"><i class="fa-solid fa-hourglass-half"></i> 1</span></td>
+                                <td>Liga Rural, Liga Departamental</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-baseball"></i> B&eacute;isbol</span></td>
+                                <td style="text-align:center;font-weight:700;">3</td>
+                                <td style="text-align:center;"><span class="badge badge-done"><i class="fa-solid fa-check"></i> 2</span></td>
+                                <td style="text-align:center;"><span class="badge badge-pending"><i class="fa-solid fa-hourglass-half"></i> 1</span></td>
+                                <td>Liga Mayor A</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-futbol"></i> F&uacute;tbol Sala</span></td>
+                                <td style="text-align:center;font-weight:700;">3</td>
+                                <td style="text-align:center;"><span class="badge badge-done"><i class="fa-solid fa-check"></i> 1</span></td>
+                                <td style="text-align:center;"><span class="badge badge-pending"><i class="fa-solid fa-hourglass-half"></i> 2</span></td>
+                                <td>Torneos rel&aacute;mpago, Copa Sandino</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-hand-fist"></i> Boxeo</span></td>
+                                <td style="text-align:center;font-weight:700;">3</td>
+                                <td style="text-align:center;"><span class="badge badge-done"><i class="fa-solid fa-check"></i> 1</span></td>
+                                <td style="text-align:center;"><span class="badge badge-pending"><i class="fa-solid fa-hourglass-half"></i> 1</span></td>
+                                <td>Torneo amateur, exhibici&oacute;n juvenil</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Ping Pong</span></td>
+                                <td style="text-align:center;font-weight:700;">1</td>
+                                <td style="text-align:center;"><span class="badge badge-done"><i class="fa-solid fa-check"></i> 1</span></td>
+                                <td style="text-align:center;">—</td>
+                                <td>Torneo rel&aacute;mpago</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-chess"></i> Ajedrez</span></td>
+                                <td style="text-align:center;font-weight:700;">1</td>
+                                <td style="text-align:center;"><span class="badge badge-done"><i class="fa-solid fa-check"></i> 1</span></td>
+                                <td style="text-align:center;">—</td>
+                                <td>Torneo estudiantil</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-volleyball"></i> Voleibol</span></td>
+                                <td style="text-align:center;font-weight:700;">1</td>
+                                <td style="text-align:center;">—</td>
+                                <td style="text-align:center;"><span class="badge badge-pending"><i class="fa-solid fa-hourglass-half"></i> 1</span></td>
+                                <td>Mixto estudiantil</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge badge-sport"><i class="fa-solid fa-umbrella-beach"></i> Multideporte</span></td>
+                                <td style="text-align:center;font-weight:700;">1</td>
+                                <td style="text-align:center;"><span class="badge badge-done"><i class="fa-solid fa-check"></i> 1</span></td>
+                                <td style="text-align:center;">—</td>
+                                <td>Festival acu&aacute;tico y de playa</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ===== 5. FECHAS CONMEMORATIVAS ===== -->
+            <div class="section">
+                <div class="section-label">Secci&oacute;n 5</div>
+                <h2 class="section-title">Fechas Conmemorativas Honradas</h2>
+                <p class="section-desc">El MDAA vincula cada actividad deportiva con el legado hist&oacute;rico sandinista. Estas son las fechas conmemorativas incorporadas al calendario deportivo del per&iacute;odo.</p>
+
+                <div class="conmem-grid">
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">22</div>
+                            <div class="conmem-date-month">Mar</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Inauguraci&oacute;n Liga Rural "Leonel Rugama"</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> Homenaje al m&aacute;rtir y poeta Leonel Rugama</div>
+                        </div>
+                    </div>
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">23</div>
+                            <div class="conmem-date-month">Mar</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Torneo de Ajedrez "Por la Alfabetizaci&oacute;n"</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> Cruzada Nacional de Alfabetizaci&oacute;n</div>
+                        </div>
+                    </div>
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">27</div>
+                            <div class="conmem-date-month">Mar</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Torneo Rel&aacute;mpago "Poeta y Guerrillero"</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> Natalicio de Leonel Rugama</div>
+                        </div>
+                    </div>
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">20</div>
+                            <div class="conmem-date-month">Abr</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Torneo Boxeo Amateur "El Flaco Explosivo"</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> Natalicio de Alexis Arg&uuml;ello (1952-2009)</div>
+                        </div>
+                    </div>
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">16</div>
+                            <div class="conmem-date-month">Abr</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Torneo Ping Pong "Insurrecci&oacute;n de Abril"</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> Semana de la Lucha Sandinista (13-19 abr)</div>
+                        </div>
+                    </div>
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">26</div>
+                            <div class="conmem-date-month">Abr</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Torneo de F&uacute;tbol Infantil</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> Juan Alberto Bland&oacute;n "Froyl&aacute;n", ca&iacute;do en 1979</div>
+                        </div>
+                    </div>
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">30</div>
+                            <div class="conmem-date-month">Abr</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Voleibol Mixto + Exhibici&oacute;n Box&iacute;stica</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> Paso a la inmortalidad del Comandante Tom&aacute;s Borge</div>
+                        </div>
+                    </div>
+                    <div class="conmem-item">
+                        <div class="conmem-date-box">
+                            <div class="conmem-date-day">15</div>
+                            <div class="conmem-date-month">May</div>
+                        </div>
+                        <div class="conmem-info">
+                            <div class="conmem-event">Liga F&uacute;tbol Sala "Copa Sandino"</div>
+                            <div class="conmem-honors"><i class="fa-solid fa-star"></i> D&iacute;a Nacional del Deportista Nicarag&uuml;ense</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-box">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <strong>7 de las 17 actividades</strong> (41%) est&aacute;n directamente vinculadas a una fecha conmemorativa. El deporte funciona como veh&iacute;culo de memoria hist&oacute;rica y formaci&oacute;n patri&oacute;tica.
+                </div>
+            </div>
+
+            <!-- ===== 6. LOGROS DESTACADOS ===== -->
+            <div class="section">
+                <div class="section-label">Secci&oacute;n 6</div>
+                <h2 class="section-title">Logros y Aspectos Destacados</h2>
+
+                <ul class="projection-list">
+                    <li>
+                        <i class="fa-solid fa-trophy"></i>
+                        <div><strong>II Edici&oacute;n de la Liga Rural "Leonel Rugama":</strong> Torneo de f&uacute;tbol campo con 8 equipos de comunidades rurales, fortaleciendo la integraci&oacute;n comunitaria y el deporte de base en las zonas alejadas del casco urbano.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <div><strong>Triple cartelera del 29 de marzo:</strong> Ejecuci&oacute;n exitosa de 4 actividades en un solo d&iacute;a (2 de Liga Rural, 1 de Liga Departamental y 1 de Liga Mayor A de B&eacute;isbol), demostrando capacidad log&iacute;stica.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-water"></i>
+                        <div><strong>Festival Acu&aacute;tico y de Playa:</strong> Actividad innovadora que aprovech&oacute; los atractivos naturales del municipio (Parque Acu&aacute;tico Vista al Tipiscayan), combinando deporte, recreaci&oacute;n y turismo local.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-chess"></i>
+                        <div><strong>Primera incursi&oacute;n en Ajedrez:</strong> 1er Torneo de Ajedrez en el municipio, ampliando la oferta deportiva m&aacute;s all&aacute; de los deportes tradicionales e integrando el componente educativo.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-users"></i>
+                        <div><strong>Activaci&oacute;n de 7 espacios deportivos:</strong> Se logr&oacute; dinamizar estadios, canchas, campos y espacios no convencionales (Parque Acu&aacute;tico, Cancha Los Laureles), descentralizando las actividades del centro urbano.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-handshake"></i>
+                        <div><strong>Articulaci&oacute;n interinstitucional:</strong> Trabajo coordinado con el Instituto Nacional Rub&eacute;n Dar&iacute;o, Juventud Sandinista, y las comunidades rurales, generando sinergias para el desarrollo deportivo municipal.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-ribbon"></i>
+                        <div><strong>Deporte como memoria hist&oacute;rica:</strong> Cada actividad conmemorativa incluye palabras alusivas, explicaci&oacute;n del contexto hist&oacute;rico y vinculaci&oacute;n con los valores sandinistas, formando a trav&eacute;s del deporte.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ===== 7. PROYECCIONES ===== -->
+            <div class="section">
+                <div class="section-label">Secci&oacute;n 7</div>
+                <h2 class="section-title">Proyecciones a Corto Plazo</h2>
+
+                <ul class="projection-list">
+                    <li>
+                        <i class="fa-solid fa-futbol"></i>
+                        <div><strong>S&aacute;bado 26 de abril &mdash; Doble jornada infantil:</strong> Torneo de F&uacute;tbol Infantil (8:30 AM) en conmemoraci&oacute;n de J.A. Bland&oacute;n "Froyl&aacute;n", sembrando el deporte en la ni&ntilde;ez limayense.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-baseball"></i>
+                        <div><strong>Domingo 26 de abril &mdash; Final de la Liga Mayor A:</strong> Evento de gran convocatoria en el Estadio Carlos Rodr&iacute;guez, donde se definir&aacute; el campe&oacute;n departamental de b&eacute;isbol.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-ribbon"></i>
+                        <div><strong>Jueves 30 de abril &mdash; Jornada "Comandante Tom&aacute;s Borge":</strong> Dos actividades en un mismo d&iacute;a: Voleibol Mixto en el INRD (2:00 PM) y Exhibici&oacute;n Box&iacute;stica en Cancha Los Laureles (4:00 PM), ambas en conmemoraci&oacute;n del fundador del Ministerio del Interior.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-medal"></i>
+                        <div><strong>Viernes 15 de mayo &mdash; 6ta Edici&oacute;n "Copa Sandino":</strong> Inauguraci&oacute;n de la liga de f&uacute;tbol sala m&aacute;s tradicional del municipio, reprogramada desde abril. Se espera la participaci&oacute;n de los mejores equipos del territorio.</div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-futbol"></i>
+                        <div><strong>Continuidad de la Liga Rural:</strong> Se mantendr&aacute;n las jornadas quincenales de la Liga Rural "Leonel Rugama" en Cancha Las Ca&ntilde;as durante todo el periodo, con los 8 equipos rurales compitiendo regularmente.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ===== FIRMAS ===== -->
+            <div class="signature-section">
+                <div class="signature-block">
+                    <div class="signature-line"></div>
+                    <div class="signature-name">Greeg Santos Vanegas T.</div>
+                    <div class="signature-role">Responsable MDAA<br>San Juan de Limay</div>
+                </div>
+                <div class="signature-block">
+                    <div class="signature-line"></div>
+                    <div class="signature-name">_________________________</div>
+                    <div class="signature-role">Superior Inmediato<br>Vo. Bo.</div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="report-footer">
+            <strong>MOVIMIENTO DEPORTIVO ALEXIS ARG&Uuml;ELLO</strong> &middot; San Juan de Limay, Estel&iacute; &middot; Deporte, Memoria y Victoria &middot; Marzo - Mayo 2026
+        </div>
+    </div>
+
+    <script>
+        const header = document.querySelector('.page-header');
+        if (header) {
+            const printBtn = document.createElement('button');
+            printBtn.innerHTML = '<i class="fa-solid fa-print"></i> IMPRIMIR';
+            printBtn.style.cssText = 'background:rgba(212,165,23,0.15);border:1px solid rgba(212,165,23,0.3);color:#f5d060;padding:0.3rem 0.8rem;border-radius:100px;font-size:0.65rem;font-weight:700;cursor:pointer;font-family:"DM Sans",sans-serif;letter-spacing:0.05em;display:flex;align-items:center;gap:0.3rem;transition:all 0.25s;';
+            printBtn.addEventListener('mouseenter', () => { printBtn.style.background = 'rgba(212,165,23,0.25)'; });
+            printBtn.addEventListener('mouseleave', () => { printBtn.style.background = 'rgba(212,165,23,0.15)'; });
+            printBtn.addEventListener('click', () => window.print());
+            header.appendChild(printBtn);
+        }
+    </script>
+</body>
+</html>
